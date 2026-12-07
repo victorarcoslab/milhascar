@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milhascar | Funilaria, Pintura e Autopeças</title>
+<meta name="description" content="Milhascar: funilaria, pintura, martelinho de ouro e autopeças. Orçamento rápido pelo WhatsApp: mande as fotos do seu carro e receba o valor.">
+<meta property="og:title" content="Milhascar | Funilaria e Autopeças">
+<meta property="og:description" content="Orçamento rápido pelo WhatsApp. Funilaria, pintura e peças para o seu carro.">
+<meta property="og:image" content="posts/img/001.jpg">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111214; --bg2:#1a1c20; --card:#202329; --line:#2e323a;
+    --txt:#f2f3f5; --muted:#a3a8b3; --red:#e63323; --red2:#ff5a3c;
+    --radius:16px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .logo{font-weight:900;font-style:italic;letter-spacing:-1px;font-size:26px;display:flex;align-items:center;gap:8px}
+  .logo .bars{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+  .logo .bars i{display:block;height:4px;border-radius:2px;background:var(--red)}
+  .logo b{color:var(--red)}
+  header{position:sticky;top:0;z-index:20;background:rgba(17,18,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  nav a{color:var(--muted);margin-left:26px;font-weight:500;font-size:15px}
+  nav a:hover{color:var(--txt)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:700;padding:14px 24px;border-radius:999px;transition:.2s;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--red2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--txt)}
+  .btn svg{width:20px;height:20px}
+  .hero{position:relative;overflow:hidden;padding:96px 0 88px}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(230,51,35,.28),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+  .tag{display:inline-block;color:var(--red2);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.05;font-weight:900;letter-spacing:-2px;max-width:820px}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero p{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:620px;margin:22px 0 34px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:56px}
+  .stats div{font-size:14px;color:var(--muted)}
+  .stats strong{display:block;font-size:28px;color:var(--txt);font-weight:900}
+  section{padding:88px 0}
+  section.alt{background:var(--bg2)}
+  h2{font-size:clamp(30px,4vw,44px);font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:44px;font-size:17px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.2s}
+  .card:hover{border-color:var(--red);transform:translateY(-3px)}
+  .card .ico{width:48px;height:48px;border-radius:12px;background:rgba(230,51,35,.12);display:grid;place-items:center;margin-bottom:18px}
+  .card .ico svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .step{position:relative;padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);font-size:56px;font-weight:900;color:var(--red);opacity:.9;line-height:1;display:block;margin-bottom:12px}
+  .step h3{font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips span{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+  .final{text-align:center;background:linear-gradient(135deg,#1f0b09,#111214 60%);border-top:1px solid var(--line)}
+  .final .sub{margin-left:auto;margin-right:auto}
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  footer ul{list-style:none}
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.2s}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @media (max-width:760px){nav{display:none}.hero{padding:64px 0}section{padding:64px 0}.stats{gap:28px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Milhascar"><span class="bars"><i style="width:22px"></i><i style="width:16px"></i><i style="width:10px"></i></span><span>MILHAS<b>CAR</b></span></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#pecas">Autopeças</a>
+      <a href="#como">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn js-wa" href="#contato" style="padding:10px 18px;font-size:14px">Orçamento</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Funilaria · Pintura · Autopeças</span>
+    <h1>Seu carro <em>de volta ao zero</em>, sem dor de cabeça.</h1>
+    <p>Mande as fotos do amassado ou o nome da peça pelo WhatsApp e receba seu orçamento rápido. Funilaria, pintura e autopeças em um só lugar.</p>
+    <div class="cta-row">
+      <a class="btn js-wa" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir orçamento no WhatsApp</a>
+      <a class="btn ghost" href="#servicos">Ver serviços</a>
+    </div>
+    <div class="stats">
+      <div><strong>Orçamento</strong>rápido por foto</div>
+      <div><strong>Funilaria</strong>e pintura completas</div>
+      <div><strong>Peças</strong>para várias marcas</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <span class="tag">Serviços</span>
+    <h2>Funilaria e pintura com acabamento de fábrica</h2>
+    <p class="sub">Do pequeno amassado à recuperação completa. Cor certa, acabamento bem feito e prazo combinado.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17l2-6h10l2 6M7 11l1.5-4h7L17 11"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div><h3>Funilaria</h3><p>Recuperação de lataria após batidas, amassados e ferrugem, com alinhamento das peças.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M19 3H5v6h14V3zM12 9v4M10 13h4v8h-4z"/></svg></div><h3>Pintura</h3><p>Pintura parcial ou completa com cor acertada no tom do seu carro, verniz e polimento.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div><h3>Martelinho de ouro</h3><p>Remoção de pequenos amassados sem pintura, preservando a pintura original.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Polimento e cristalização</h3><p>Tira riscos leves e devolve o brilho. Ideal antes de vender o carro.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Para-choques e retrovisores</h3><p>Reparo de plástico, solda e pintura de para-choques, capas de retrovisor e detalhes.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3>Orçamento para seguro</h3><p>Fazemos o orçamento detalhado para você apresentar à seguradora ou ao terceiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pecas" class="alt">
+  <div class="wrap">
+    <span class="tag">Autopeças</span>
+    <h2>A peça certa para o seu carro</h2>
+    <p class="sub">Diga o modelo, o ano e a peça que precisa. A gente confere a compatibilidade e passa preço e prazo pelo WhatsApp.</p>
+    <div class="chips">
+      <span>Para-choques</span><span>Faróis e lanternas</span><span>Retrovisores</span><span>Capôs e paralamas</span><span>Portas</span><span>Grades</span><span>Peças de suspensão</span><span>Freios</span><span>Filtros e óleo</span><span>Peças elétricas</span><span>Acessórios</span>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <span class="tag">Como funciona</span>
+    <h2>Orçamento em 3 passos</h2>
+    <p class="sub">Sem precisar sair de casa para saber o valor.</p>
+    <div class="steps">
+      <div class="step"><h3>Mande as fotos</h3><p>Fotografe o estrago de perto e de longe, ou envie o nome da peça com modelo e ano do carro.</p></div>
+      <div class="step"><h3>Receba o orçamento</h3><p>Respondemos pelo WhatsApp com valor, prazo e o que será feito, tudo explicado.</p></div>
+      <div class="step"><h3>Pronto!</h3><p>Combinamos a data, fazemos o serviço e você recebe o carro como novo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" class="alt">
+  <div class="wrap" style="max-width:820px">
+    <span class="tag">Dúvidas</span>
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">Não achou o que procurava? Chama no WhatsApp.</p>
+    <details><summary>Dá para fazer orçamento só por foto?</summary><p>Sim. Na maioria dos casos as fotos já bastam. Mande uma foto de perto do estrago e outra mais afastada mostrando o carro inteiro.</p></details>
+    <details><summary>A cor da pintura vai ficar igual?</summary><p>A tinta é preparada a partir do código de cor do seu carro e ajustada no tom, para ficar igual ao restante da lataria.</p></details>
+    <details><summary>Vocês fazem orçamento para seguradora?</summary><p>Sim, entregamos o orçamento detalhado para você apresentar ao seguro ou ao terceiro envolvido.</p></details>
+    <details><summary>Como sei se a peça serve no meu carro?</summary><p>Informe modelo, ano e versão (se possível, o chassi). Conferimos a compatibilidade antes de fechar.</p></details>
+    <details><summary>Quais as formas de pagamento?</summary><p>Consulte as condições pelo WhatsApp na hora do orçamento.</p></details>
+  </div>
+</section>
+
+<section class="final" id="contato">
+  <div class="wrap">
+    <h2>Bateu, amassou, precisa de peça?</h2>
+    <p class="sub">Chama a Milhascar no WhatsApp e receba seu orçamento.</p>
+    <a class="btn js-wa" href="#contato">Falar no WhatsApp</a>
+    <p class="sub" style="margin-top:20px;margin-bottom:0"><a class="js-ig" href="https://instagram.com/milhascar" target="_blank" rel="noopener">Siga @milhascar no Instagram</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="font-size:22px;margin-bottom:8px"><span>MILHAS<b>CAR</b></span></div>
+      <div>Funilaria, pintura e autopeças</div>
+      <div id="regiao"></div>
+    </div>
+    <div>
+      <strong style="color:var(--txt)">Atendimento</strong>
+      <ul id="horario"></ul>
+    </div>
+    <div>
+      <strong style="color:var(--txt)">Contato</strong>
+      <ul>
+        <li id="wa-texto"></li>
+        <li><a class="js-ig" href="https://instagram.com/milhascar" target="_blank" rel="noopener">@milhascar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px">© <span id="ano"></span> Milhascar. Todos os direitos reservados.</div>
+</footer>
+
+<a class="wa-float js-wa" href="#contato" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script src="config.js"></script>
+<script>
+  (function(){
+    var c = window.MILHASCAR || {};
+    var wa = c.whatsapp ? "https://wa.me/" + c.whatsapp + "?text=" + encodeURIComponent(c.mensagemPadrao || "") : "https://instagram.com/" + (c.instagram || "milhascar");
+    document.querySelectorAll(".js-wa").forEach(function(a){ a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
+    document.querySelectorAll(".js-ig").forEach(function(a){ a.href = "https://instagram.com/" + (c.instagram || "milhascar"); });
+    var h = document.getElementById("horario");
+    (c.horario || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; h.appendChild(li); });
+    document.getElementById("wa-texto").textContent = c.whatsappTexto ? "WhatsApp: " + c.whatsappTexto : "";
+    document.getElementById("regiao").textContent = c.regiao || "";
+    document.getElementById("ano").textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+name: Post diário no Instagram
+on:
+  schedule:
+    - cron: "30 14 * * *"   # todo dia às 11:30 (horário de Brasília)
+  workflow_dispatch:
+    inputs:
+      post_n:
+        description: "Número do post para publicar agora (vazio = post do dia)"
+        required: false
+      forcar:
+        description: "Publicar mesmo se já houve post hoje"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          POST_N: ${{ inputs.post_n }}
+          FORCAR: ${{ inputs.forcar && '1' || '' }}
+        run: python3 scripts/postar_instagram.py
